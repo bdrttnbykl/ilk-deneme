@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hoş Geldiniz</title>
+</head>
+<body>
+    <h2 th:text="'Hoş geldiniz, ' + ${ownerName} + '!'"></h2>
+
+    <p>Buradan yeni randevu saatleri ekleyebilir veya mevcutları yönetebilirsiniz.</p>
+
+    <a href="/slots/form">➕ Slot Ekle</a> |
+    <a href="/slots/timetable">📅 Slot Tablosunu Gör</a>
+</body>
+</html>

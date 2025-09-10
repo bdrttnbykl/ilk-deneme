@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>İşletme Girişi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background-color: #e6f0ff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #b3cde0;
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #2a7fc3;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2a7fc3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1c5f9a;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/owners/login}" method="post" th:object="${loginRequest}">
+    <h2>İşletme Sahibi Girişi</h2>
+
+    <input type="email" th:field="*{email}" placeholder="Email" required>
+    <input type="password" th:field="*{password}" placeholder="Şifre" required>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <button type="submit">Giriş Yap</button>
+</form>
+</body>
+</html>

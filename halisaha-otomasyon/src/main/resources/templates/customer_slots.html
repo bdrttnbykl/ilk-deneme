@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Halı Saha Randevu Sistemi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .slot {
+            border: 1px solid #ccc;
+            background-color: #fff;
+            border-radius: 5px;
+            margin: 10px 0;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .slot-header {
+            font-weight: bold;
+        }
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .book-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .cancel-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .info {
+            font-style: italic;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Halı Saha Takvimi</h1>
+
+    <div th:if="${#lists.isEmpty(slots)}">
+        <p>Hiçbir slot bulunamadı.</p>
+    </div>
+
+    <div th:each="slot : ${slots}" class="slot">
+        <div class="slot-header">
+            <span th:text="${slot.slotDate} + ' | ' + ${slot.startTime} + ' - ' + ${slot.endTime}"></span>
+        </div>
+        <div>
+            <span th:text="'Fiyat: ' + ${slot.totalPrice} + ' TL'"></span>
+        </div>
+
+        <!-- Randevu Al -->
+        <form th:if="${!slot.booked}" th:action="@{/reservations/book}" method="post">
+            <input type="hidden" name="slotId" th:value="${slot.id}" />
+            <input type="hidden" name="customerId" th:value="${activeCustomerId}" />
+            <input type="hidden" name="ownerId" th:value="${selectedOwnerId}" />
+            <input type="hidden" name="hasExtras" value="false" />
+            <button type="submit" class="btn book-btn">Randevu Al</button>
+        </form>
+
+        <!-- İptal Et -->
+        <form th:if="${slot.booked and slot.bookedBy != null and slot.bookedBy.id == activeCustomerId}"
+              th:action="@{/reservations/cancel}" method="post">
+            <input type="hidden" name="slotId" th:value="${slot.id}" />
+            <input type="hidden" name="ownerId" th:value="${selectedOwnerId}" />
+            <button type="submit" class="btn cancel-btn">İptal Et</button>
+        </form>
+
+        <!-- Başkası tarafından rezerve -->
+        <div th:if="${slot.booked and (slot.bookedBy == null or slot.bookedBy.id != activeCustomerId)}">
+            <span class="info">Bu saat başka bir kullanıcı tarafından alınmış.</span>
+        </div>
+    </div>
+</body>
+</html>

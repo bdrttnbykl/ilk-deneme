@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Randevu Takvimi</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fefefe;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c44a85;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 2px solid #e5a8c3;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f4c2d7;
+            color: #444;
+        }
+
+        .hour {
+            background-color: #fcd9e5;
+            font-weight: bold;
+        }
+
+        .available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .booked {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+<h1>Randevu Takvimi</h1>
+
+<table>
+    <tr>
+        <th>Saat</th>
+        <th>Tarih</th>
+        <th>Gün</th>
+        <th>Durum</th>
+    </tr>
+    <tr th:each="slot : ${slots}">
+        <td class="hour" th:text="${slot.time}"></td>
+		<td th:text="${#dates.format(slot.date, 'dd.MM.yyyy')}"></td>
+        <td th:text="${slot.dayOfWeek}"></td>
+        <td th:class="${slot.booked} ? 'booked' : 'available'" th:text="${slot.booked} ? 'Dolu' : 'Boş'"></td>
+    </tr>
+</table>
+
+</body>
+</html>

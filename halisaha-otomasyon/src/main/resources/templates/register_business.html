@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>İşletme Sahibi Kayıt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background-color: #e6f0ff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #b3cde0;
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #2a7fc3;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2a7fc3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1c5f9a;
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/register}" method="post">
+    <h2>İşletme Sahibi Kayıt</h2>
+
+    <input type="hidden" name="userType" value="businessOwner"/>
+    <input type="text" name="name" placeholder="Ad Soyad" required/>
+    <input type="email" name="email" placeholder="Email" required/>
+    <input type="password" name="password" placeholder="Şifre" required/>
+    <input type="text" name="businessName" placeholder="İşletme Adı" required/>
+
+    <button type="submit">Kayıt Ol</button>
+</form>
+</body>
+</html>

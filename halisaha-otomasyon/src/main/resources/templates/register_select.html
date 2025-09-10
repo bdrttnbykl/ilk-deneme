@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt / Giriş Seçimi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .container {
+            display: inline-block;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        a {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 25px;
+            width: 250px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Kayıt Tipinizi Seçin</h2>
+    <a th:href="@{/register/customer}">Müşteri Olarak Kayıt Ol</a>
+    <a th:href="@{/register/business}">İşletme Sahibi Olarak Kayıt Ol</a>
+    <hr>
+    <h2>Hesabınız varsa:</h2>
+    <a th:href="@{/customers/login}">Müşteri Girişi</a>
+    <a th:href="@{/owners/login}">İşletme Sahibi Girişi</a>
+</div>
+</body>
+</html>

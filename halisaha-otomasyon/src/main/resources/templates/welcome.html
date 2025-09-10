@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hoş Geldiniz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fefefe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .welcome-box {
+            background-color: #e6f2ff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aacdee;
+            text-align: center;
+        }
+        h1 {
+            color: #2a7fc3;
+        }
+        p {
+            margin-top: 10px;
+            color: #555;
+        }
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2a7fc3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a.button:hover {
+            background-color: #1a5a90;
+        }
+    </style>
+</head>
+<body>
+<div class="welcome-box">
+    <h1 th:text="'Hoş geldiniz, ' + ${customerName} + '!'">Hoş geldiniz!</h1>
+    <p>Artık randevu alabilirsiniz 🎉</p>
+    <a href="/customers/slots" class="button">Randevu Saatlerini Gör</a>
+</div>
+</body>
+</html>

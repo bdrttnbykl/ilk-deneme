@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Slot Ekle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input, button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Yeni Slot Ekle</h2>
+
+<form th:action="@{/slots/add}" method="post">
+    <!-- İşletmeci ID -->
+    <input type="hidden" name="ownerId" th:value="${ownerId}" />
+
+    <!-- Tarih -->
+    <label>Tarih:</label>
+    <input type="date" name="date" required />
+
+    <!-- Saat -->
+    <label>Saat:</label>
+    <input type="time" name="time" required />
+
+    <button type="submit">Slot Ekle</button>
+</form>
+
+</body>
+</html>
